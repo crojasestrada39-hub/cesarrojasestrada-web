@@ -7,12 +7,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Música · Cesar Rojas Estrada · La Marca del Amor</title>
-<meta name="claude:search" content="Página de música de un compositor: nueve volúmenes de canciones en español e inglés con portadas de álbum, listas de canciones desplegables. Fondo azul noche con acentos dorados.">
-<meta name="description" content="Canciones de Cesar Rojas Estrada: 137 canciones en 9 volúmenes, en español e inglés. Siga su lanzamiento en YouTube y TikTok.">
+<meta name="claude:search" content="Página de música de un compositor: nueve volúmenes de canciones en español e inglés con portadas de álbum, listas de canciones desplegables y botones a Spotify. Fondo azul noche con acentos dorados.">
+<meta name="description" content="Canciones de Cesar Rojas Estrada: 137 canciones en 9 volúmenes, en español e inglés. Escúchelas en Spotify, YouTube y TikTok.">
 <meta property="og:title" content="Música · Cesar Rojas Estrada">
 <meta property="og:image" content="https://cesarrojasestrada.com/musica/portadas/vol1-es.webp">
 <meta property="og:url" content="https://cesarrojasestrada.com/musica/">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="libro.css">
 </head>
 <body>
 <nav><div class="wrap">
@@ -27,7 +28,8 @@
  <h1 data-en="Songs by Cesar Rojas Estrada">Canciones de Cesar Rojas Estrada</h1>
  <p class="lead" data-en="137 original songs in nine volumes, each one in Spanish and in English. Choose a volume and see its songs.">137 canciones propias en nueve volúmenes, cada una en español y en inglés. Elija un volumen y vea sus canciones.</p>
  <div class="cta">
-  <a class="btn gold" id="yt" href="#" target="_blank" rel="noopener">YouTube</a>
+  <a class="btn gold" id="sp" href="#" target="_blank" rel="noopener"></a>
+  <a class="btn ghost" id="yt" href="#" target="_blank" rel="noopener">YouTube</a>
   <a class="btn ghost" id="tt" href="#" target="_blank" rel="noopener">TikTok</a>
  </div>
  <div class="stats">
@@ -39,7 +41,7 @@
 
 <section class="sec"><div class="wrap">
  <h2 data-en="The volumes">Los volúmenes</h2>
- <p data-en="The songs are being prepared for release on the digital platforms. The listening links will appear here as soon as they are available.">Las canciones se están preparando para su lanzamiento en las plataformas digitales. Los enlaces para escucharlas aparecerán aquí en cuanto estén disponibles.</p>
+ <p data-en="Volumes marked “Available” are already on Spotify and other platforms. The rest are coming soon.">Los volúmenes marcados como «Disponible» ya están en Spotify y otras plataformas. Los demás llegarán pronto.</p>
  <div class="grid" id="vols"></div>
 </div></section>
 
@@ -51,8 +53,8 @@
 <script src="../js/musica-ui.js"></script>
 <script>
 const A=window.ARTISTA,$=i=>document.getElementById(i);
-$('yt').href=A.youtube;$('tt').href=A.tiktok;
-idioma(l=>dibujarVolumenes($('vols'),l,''));
+$('yt').href=A.youtube;$('tt').href=A.tiktok;$('sp').href=A.spotify;
+idioma(l=>{$('sp').innerHTML=SPOTIFY_ICON+'<span>'+(l==='es'?'Escuchar en Spotify':'Listen on Spotify')+'</span>';dibujarVolumenes($('vols'),l,'')});
 </script>
 </body>
 </html>

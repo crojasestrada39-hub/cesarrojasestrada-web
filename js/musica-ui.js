@@ -1,26 +1,31 @@
 /* Dibuja las tarjetas de los volúmenes y la lista del libro.
    No hace falta editar este archivo: los datos están en js/musica.js */
 (function(){
+const SP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-8.9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.2.9Zm1.2-2.7a.8.8 0 0 1-1 .3c-2.7-1.7-6.9-2.2-10.2-1.2a.8.8 0 0 1-.5-1.5c3.7-1.1 8.3-.6 11.4 1.4.4.2.5.7.3 1Zm.1-2.8C14.6 9 9.2 8.8 6.1 9.7a.9.9 0 1 1-.5-1.8c3.6-1.1 9.5-.9 13.2 1.3a.9.9 0 0 1-.9 1.7Z"/></svg>';
 const NOTE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3Z"/></svg>';
-const L={es:{vol:'Volumen',songs:'canciones',pub:'Disponible',soon:'Próximamente',listen:'Escuchar',list:'Ver las canciones',song:'canción',sp:'Versión en español',en:'Versión en inglés'},
-         en:{vol:'Volume',songs:'songs',pub:'Available',soon:'Coming soon',listen:'Listen',list:'See the songs',song:'song',sp:'Spanish version',en:'English version'}};
+const L={es:{vol:'Volumen',songs:'canciones',pub:'Disponible',soon:'Próximamente',listen:'Escuchar',spl:'Escuchar en Spotify',list:'Ver las canciones',song:'canción',sp:'Versión en español',en:'Versión en inglés'},
+         en:{vol:'Volume',songs:'songs',pub:'Available',soon:'Coming soon',listen:'Listen',spl:'Listen on Spotify',list:'See the songs',song:'song',sp:'Spanish version',en:'English version'}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const boton=(url,txt,soon)=>url
-  ?`<a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">${NOTE}<span>${txt}</span></a>`
+  ?`<a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">${/spotify\.com/.test(url)?SP:NOTE}<span>${txt}</span></a>`
   :`<span class="btn ghost" aria-disabled="true">${NOTE}<span>${soon}</span></span>`;
+
+/* Enlace de escucha: el del álbum si existe; si no, la página de artista en Spotify */
+const enlace=(v,lang)=>v.publicado?((lang==='es'?(v.escuchar_es||v.spotify_es):(v.escuchar_en||v.spotify_en))||(window.ARTISTA||{}).spotify||null):null;
+const rotulo=(url,t,txt)=>/spotify\.com/.test(url||'')?t.spl:txt;
 
 window.dibujarVolumenes=function(el,lang,base,resaltar){
  const t=L[lang];
  el.innerHTML=window.VOLUMENES.map((v,i)=>{
   const tit=lang==='es'?v.es:v.en, alt=lang==='es'?v.en:v.es;
-  const url=v.publicado?(lang==='es'?v.escuchar_es:v.escuchar_en):null;
+  const url=enlace(v,lang);
   const songs=v.canciones.map(([es,en])=>{const a=lang==='es'?es:en,b=lang==='es'?en:es;
     const hl=resaltar&&es===resaltar?' class="hl"':'';return `<li${hl}>${a}<small>${b}</small></li>`}).join('');
   return `<article class="vol" id="vol-${v.vol}">
    <img src="${base}portadas/vol${i+1}-${lang}.webp" alt="${t.vol} ${v.vol}: ${tit}" width="600" height="600" loading="lazy">
    <div class="b"><div class="n">${t.vol} ${v.vol}</div><h3>${tit}</h3><p class="alt">${alt}</p>
    <div class="meta"><span>${v.canciones.length} ${t.songs}</span><span class="tag${url?'':' soon'}">${url?t.pub:t.soon}</span></div>
-   ${boton(url,t.listen,t.soon)}
+   ${boton(url,rotulo(url,t,t.listen),t.soon)}
    <details><summary>${t.list}</summary><ol>${songs}</ol></details></div></article>`}).join('');
 };
 
@@ -33,7 +38,7 @@ window.dibujarLibro=function(el,lang,base){
   const vi=m?V.findIndex(v=>v.vol===m[1]):-1, v=V[vi], c=v&&v.canciones[+m[2]-1], n=k+1;
   if(!c)return `<li class="song" id="${n}"><span class="num">${n}</span><div class="info"><h3>${esc(ref)}</h3></div></li>`;
   const tit=lang==='es'?c[0]:c[1],alt=lang==='es'?c[1]:c[0];
-  const ues=u1||(v.publicado&&v.escuchar_es), uen=u2||(v.publicado&&v.escuchar_en);
+  const ues=u1||enlace(v,'es'), uen=u2||enlace(v,'en');
   const pill=(u,txt)=>u?boton(u,txt):`<span class="tag soon">${txt}: ${t.soon.toLowerCase()}</span>`;
   return `<li class="song" id="${n}">
    <span class="num">${n}</span>
@@ -51,5 +56,5 @@ window.idioma=function(onChange){
  if(location.hash==='#en')cur='en';
  btn.addEventListener('click',()=>{cur=cur==='es'?'en':'es';set(cur)});set(cur);
 };
-window.NOTE_ICON=NOTE;
+window.NOTE_ICON=NOTE;window.SPOTIFY_ICON=SP;
 })();
