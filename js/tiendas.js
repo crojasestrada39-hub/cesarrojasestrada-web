@@ -6,7 +6,10 @@
    youtube (YouTube Music).
    ============================================================ */
 window.TIENDAS = {
- "I":   { en: { spotify: "https://open.spotify.com/album/6Ad5Qf1eTABEgp0A3I1avB",
+ "I":   { es: { spotify: "https://open.spotify.com/album/2v2AkPv71PbHCN2bDzLgd5",
+                apple:   "https://music.apple.com/us/album/soy-lo-que-soy/6829976274",
+                amazon:  "https://www.amazon.com/dp/B0HQ5G4P7R" },
+        en: { spotify: "https://open.spotify.com/album/6Ad5Qf1eTABEgp0A3I1avB",
                 apple:   "https://music.apple.com/us/album/i-am-what-i-am-vol-1/6831427548",
                 amazon:  "https://www.amazon.com/dp/B0HQN82Y71" } },
  "II":  { es: { spotify: "https://open.spotify.com/album/2uS8ardiXQE63PEb0X9eRq",
