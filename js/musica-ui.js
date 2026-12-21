@@ -63,6 +63,7 @@ window.idioma=function(onChange){
  const set=l=>{document.documentElement.lang=l;nodes.forEach(n=>n.innerHTML=n.dataset[l]);btn.textContent=l==='es'?'EN':'ES';onChange(l);try{localStorage.setItem('lang',l)}catch(e){}};
  let cur='es';try{cur=localStorage.getItem('lang')||'es'}catch(e){}
  if(location.hash==='#en')cur='en';
+ try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')cur=q}catch(e){}
  btn.addEventListener('click',()=>{cur=cur==='es'?'en':'es';set(cur)});set(cur);
 };
 window.NOTE_ICON=NOTE;window.SPOTIFY_ICON=SP;
