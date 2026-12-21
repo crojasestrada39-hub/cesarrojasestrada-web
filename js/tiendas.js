@@ -1,0 +1,27 @@
+/* ============================================================
+   DÓNDE ESCUCHAR CADA VOLUMEN (edite solo este archivo)
+   es = versión en español, en = versión en inglés.
+   Pegue el enlace del álbum en cada plataforma; null = aún no está.
+   Plataformas: spotify, apple (Apple Music), amazon (Amazon Music),
+   youtube (YouTube Music).
+   ============================================================ */
+window.TIENDAS = {
+ "I":   { en: { spotify: "https://open.spotify.com/album/6Ad5Qf1eTABEgp0A3I1avB",
+                apple:   "https://music.apple.com/us/album/i-am-what-i-am-vol-1/6831427548",
+                amazon:  "https://www.amazon.com/dp/B0HQN82Y71" } },
+ "II":  { es: { spotify: "https://open.spotify.com/album/2uS8ardiXQE63PEb0X9eRq",
+                apple:   "https://music.apple.com/us/album/latidos-del-destino-vol-ii/6833155502",
+                amazon:  "https://www.amazon.com/dp/B0HR7T1D46" } },
+ "III": { es: { spotify: "https://open.spotify.com/album/3gb9gquajX9UBCFMkB1pQ7",
+                apple:   "https://music.apple.com/us/album/crucero-del-amor-vol-iii/6835564687",
+                amazon:  "https://www.amazon.com/dp/B0HRX4BM3R" } },
+ "IV":  { es: { spotify: "https://open.spotify.com/album/3HPCvIlbRd1a6L0FmKdPJ7",
+                apple:   "https://music.apple.com/us/album/aeropuerto-de-papel-vol-iv/6845885279",
+                amazon:  null } }
+};
+
+/* Página del libro: enlace en Amazon y video del autor cuando los tenga */
+window.LIBRO_EXTRA = {
+ amazon: null,
+ mensaje_video: null
+};

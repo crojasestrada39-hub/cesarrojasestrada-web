@@ -40,3 +40,13 @@ span.btn[aria-disabled=true]{opacity:.55;cursor:default}
 .redes a:hover{border-color:var(--gold)}.redes a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .redes svg{width:20px;height:20px;fill:currentColor;flex:none}
 .redes a.wa{background:var(--gold);color:#1b1503;border-color:var(--gold);font-weight:600}
+/* Botones de plataformas */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(201,162,39,.7);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.chip:first-child{background:var(--gold);color:#1b1503;border-color:var(--gold)}
+.chip svg{width:18px;height:18px;flex:none}
+.chip:hover{border-color:var(--gold)}
+.vol .chips{margin-top:4px}
+.song .ver{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+.song .vl{font-size:13px;font-weight:600;color:var(--mute);min-width:9.5em}
+.song .cta:has(.ver){flex-direction:column;align-items:flex-start}

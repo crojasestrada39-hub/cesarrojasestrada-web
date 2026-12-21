@@ -14,18 +14,23 @@ const boton=(url,txt,soon)=>url
 const enlace=(v,lang)=>v.publicado?((lang==='es'?(v.escuchar_es||v.spotify_es):(v.escuchar_en||v.spotify_en))||(window.ARTISTA||{}).spotify||null):null;
 const rotulo=(url,t,txt)=>/spotify\.com/.test(url||'')?t.spl:txt;
 
+/* Plataformas por volumen y versión (js/tiendas.js) */
+const PLAT=[['spotify','Spotify'],['apple','Apple Music'],['amazon','Amazon Music'],['youtube','YouTube Music']];
+const tiendas=(v,lang)=>{const x=((window.TIENDAS||{})[v.vol]||{})[lang];return x&&PLAT.some(([k])=>x[k])?x:null};
+const chips=x=>PLAT.filter(([k])=>x[k]).map(([k,n])=>`<a class="chip" href="${esc(x[k])}" target="_blank" rel="noopener">${k==='spotify'?SP:NOTE}<span>${n}</span></a>`).join('');
+
 window.dibujarVolumenes=function(el,lang,base,resaltar){
  const t=L[lang];
  el.innerHTML=window.VOLUMENES.map((v,i)=>{
   const tit=lang==='es'?v.es:v.en, alt=lang==='es'?v.en:v.es;
-  const url=enlace(v,lang);
+  const tx=tiendas(v,lang), url=tx?(tx.spotify||tx.apple||tx.amazon||tx.youtube):enlace(v,lang);
   const songs=v.canciones.map(([es,en])=>{const a=lang==='es'?es:en,b=lang==='es'?en:es;
     const hl=resaltar&&es===resaltar?' class="hl"':'';return `<li${hl}>${a}<small>${b}</small></li>`}).join('');
   return `<article class="vol" id="vol-${v.vol}">
    <img src="${base}portadas/vol${i+1}-${lang}.webp" alt="${t.vol} ${v.vol}: ${tit}" width="600" height="600" loading="lazy">
    <div class="b"><div class="n">${t.vol} ${v.vol}</div><h3>${tit}</h3><p class="alt">${alt}</p>
    <div class="meta"><span>${v.canciones.length} ${t.songs}</span><span class="tag${url?'':' soon'}">${url?t.pub:t.soon}</span></div>
-   ${boton(url,rotulo(url,t,t.listen),t.soon)}
+   ${tx?`<div class="chips">${chips(tx)}</div>`:boton(url,rotulo(url,t,t.listen),t.soon)}
    <details><summary>${t.list}</summary><ol>${songs}</ol></details></div></article>`}).join('');
 };
 
@@ -41,13 +46,14 @@ window.dibujarLibro=function(el,lang,base){
   const big=`<span class="num${num?'':' txt'}">${num?cap:capTxt}</span>`;
   if(!c)return `<li class="song" id="${id}">${big}<div class="info"><h3>${esc(ref)}</h3></div></li>`;
   const tit=lang==='es'?c[0]:c[1],alt=lang==='es'?c[1]:c[0];
-  const ues=u1||enlace(v,'es'), uen=u2||enlace(v,'en');
-  const pill=(u,txt)=>u?boton(u,txt):`<span class="tag soon">${txt}: ${t.soon.toLowerCase()}</span>`;
+  const pill=(u,txt,lg)=>{const x=!u||u===enlace(v,lg)?tiendas(v,lg):null;
+    if(x)return `<div class="ver"><span class="vl">${txt}</span><div class="chips">${chips(x)}</div></div>`;
+    return u?boton(u,txt):`<span class="tag soon">${txt}: ${t.soon.toLowerCase()}</span>`};
   return `<li class="song" id="${id}">
    ${big}
    <img src="${base}portadas/vol${vi+1}-${lang}.webp" alt="" width="600" height="600" loading="lazy">
    <div class="info"><div class="cap">${capTxt}</div><h3>${tit}</h3><p class="alt">${alt} · ${t.vol} ${v.vol}, ${t.song} ${+m[2]}</p>
-   <div class="cta">${pill(ues,t.sp)} ${pill(uen,t.en)}</div></div></li>`}).join('');
+   <div class="cta">${pill(u1||enlace(v,'es'),t.sp,'es')} ${pill(u2||enlace(v,'en'),t.en,'en')}</div></div></li>`}).join('');
 };
 
 window.idioma=function(onChange){
