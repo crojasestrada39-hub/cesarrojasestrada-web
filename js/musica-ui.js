@@ -29,21 +29,24 @@ window.dibujarVolumenes=function(el,lang,base,resaltar){
    <details><summary>${t.list}</summary><ol>${songs}</ol></details></div></article>`}).join('');
 };
 
-/* Lista numerada de las canciones del libro: cada una lleva id="N" (#1, #2...) */
+/* Canciones del libro, una por capítulo: cada una lleva id="N" (#1...), #prologo o #epilogo */
+const slug=c=>String(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 window.dibujarLibro=function(el,lang,base){
- const t=L[lang],V=window.VOLUMENES;
- el.innerHTML=(window.LIBRO||[]).map((item,k)=>{
-  const [ref,u1,u2]=Array.isArray(item)?item:[item];
+ const t=L[lang],V=window.VOLUMENES,EN={'prologo':'Prologue','epilogo':'Epilogue'};
+ el.innerHTML=(window.LIBRO||[]).map(item=>{
+  const [cap,ref,u1,u2]=item, id=slug(cap), num=/^\d+$/.test(id);
+  const capTxt=num?(lang==='es'?'Capítulo ':'Chapter ')+cap:(lang==='es'?cap:EN[id]||cap);
   const m=/^([IVX]+)-(\d+)$/.exec(String(ref).trim());
-  const vi=m?V.findIndex(v=>v.vol===m[1]):-1, v=V[vi], c=v&&v.canciones[+m[2]-1], n=k+1;
-  if(!c)return `<li class="song" id="${n}"><span class="num">${n}</span><div class="info"><h3>${esc(ref)}</h3></div></li>`;
+  const vi=m?V.findIndex(v=>v.vol===m[1]):-1, v=V[vi], c=v&&v.canciones[+m[2]-1];
+  const big=`<span class="num${num?'':' txt'}">${num?cap:capTxt}</span>`;
+  if(!c)return `<li class="song" id="${id}">${big}<div class="info"><h3>${esc(ref)}</h3></div></li>`;
   const tit=lang==='es'?c[0]:c[1],alt=lang==='es'?c[1]:c[0];
   const ues=u1||enlace(v,'es'), uen=u2||enlace(v,'en');
   const pill=(u,txt)=>u?boton(u,txt):`<span class="tag soon">${txt}: ${t.soon.toLowerCase()}</span>`;
-  return `<li class="song" id="${n}">
-   <span class="num">${n}</span>
+  return `<li class="song" id="${id}">
+   ${big}
    <img src="${base}portadas/vol${vi+1}-${lang}.webp" alt="" width="600" height="600" loading="lazy">
-   <div class="info"><h3>${tit}</h3><p class="alt">${alt} · ${t.vol} ${v.vol}, ${t.song} ${+m[2]}</p>
+   <div class="info"><div class="cap">${capTxt}</div><h3>${tit}</h3><p class="alt">${alt} · ${t.vol} ${v.vol}, ${t.song} ${+m[2]}</p>
    <div class="cta">${pill(ues,t.sp)} ${pill(uen,t.en)}</div></div></li>`}).join('');
 };
 

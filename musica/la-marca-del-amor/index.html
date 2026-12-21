@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <title>La Marca del Amor · Canciones del libro · Cesar Rojas Estrada</title>
-<meta name="claude:search" content="Página a la que lleva el código QR único impreso en un libro: el lector escribe el número de la canción que aparece en el libro y llega a ella; lista numerada de canciones en español e inglés con portada de su volumen y estado de escucha, y debajo todos los volúmenes. Fondo azul noche con acentos dorados.">
-<meta name="description" content="Las canciones del libro La Marca del Amor, de Cesar Rojas Estrada, en español y en inglés.">
+<meta name="claude:search" content="Página a la que lleva el código QR único impreso en un libro: el lector escribe el número del capítulo y llega a la canción que lo abre; lista numerada de canciones en español e inglés con portada de su volumen y estado de escucha, y debajo todos los volúmenes. Fondo azul noche con acentos dorados.">
+<meta name="description" content="La canción de cada capítulo de El secreto de La Marca del Amor, de Cesar Rojas Estrada, en español y en inglés.">
 <meta property="og:title" content="La Marca del Amor · Cesar Rojas Estrada">
 <meta property="og:image" content="https://cesarrojasestrada.com/musica/portadas/vol1-es.webp">
 <meta property="og:url" content="https://cesarrojasestrada.com/musica/la-marca-del-amor/">
@@ -25,9 +25,9 @@
 <header class="hero"><div class="wrap">
  <div class="kicker" data-en="For readers of the book">Para los lectores del libro</div>
  <h1 data-en="The Mark of Love: the songs">La Marca del Amor: las canciones</h1>
- <p class="lead" data-en="Thank you for reading. Each song in the book has a number: use it to find the song on this page, in Spanish and in English.">Gracias por leer. Cada canción del libro lleva un número: con él la encuentra en esta página, en español y en inglés.</p>
+ <p class="lead" data-en="Thank you for reading <em>The Secret of The Mark of Love</em>. Each chapter opens with a song. Type the chapter number to listen to it, in Spanish and in English.">Gracias por leer <em>El secreto de La Marca del Amor</em>. Cada capítulo se abre con una canción. Escriba el número del capítulo para escucharla, en español y en inglés.</p>
  <form class="buscar" id="buscar" hidden>
-  <label for="num" data-en="Song number">Número de canción</label>
+  <label for="num" data-en="Chapter number">Número de capítulo</label>
   <div class="fila"><input id="num" type="number" inputmode="numeric" min="1" required>
   <button class="btn gold" type="submit" data-en="Go to the song">Ir a la canción</button></div>
   <p class="aviso" id="aviso" role="status"></p>
@@ -35,7 +35,7 @@
 </div></header>
 
 <section class="sec" id="libro"><div class="wrap">
- <h2 data-en="The songs in the book">Las canciones del libro</h2>
+ <h2 data-en="The song of each chapter">La canción de cada capítulo</h2>
  <p id="vacio" hidden data-en="Very soon you will find here, numbered, the songs that go with the book.">Muy pronto encontrará aquí, numeradas, las canciones que acompañan al libro.</p>
  <p id="nota" hidden data-en="Songs marked “coming soon” are being prepared for release. Come back to this same page: the book's code does not change.">Las canciones marcadas como «próximamente» se están preparando para su lanzamiento. Vuelva a esta misma página: el código del libro no cambia.</p>
  <ol class="songs" id="songs"></ol>
@@ -53,19 +53,19 @@
 <script src="../../js/musica.js"></script>
 <script src="../../js/musica-ui.js"></script>
 <script>
-const $=i=>document.getElementById(i),N=(window.LIBRO||[]).length;
+const $=i=>document.getElementById(i),N=(window.LIBRO||[]).length,MAX=(window.LIBRO||[]).filter(x=>/^\d+$/.test(x[0])).length;
 let primera=true;
 idioma(l=>{
  dibujarLibro($('songs'),l,'../');
  dibujarVolumenes($('vols'),l,'../','La Marca del Amor');
  $('vacio').hidden=N>0;$('nota').hidden=N===0;$('buscar').hidden=N===0;
- $('num').max=N;$('aviso').textContent='';
+ $('num').max=MAX;$('aviso').textContent='';
  if(primera){primera=false;const h=decodeURIComponent(location.hash.slice(1));
-  if(/^\d+$/.test(h)&&$(h))setTimeout(()=>$(h).scrollIntoView({block:'start'}),50);}
+  if(h&&$(h))setTimeout(()=>$(h).scrollIntoView({block:'start'}),50);}
 });
 $('buscar').addEventListener('submit',e=>{
  e.preventDefault();const n=parseInt($('num').value,10),es=document.documentElement.lang==='es';
- if(!n||!$(String(n))){$('aviso').textContent=es?'Escriba un número del 1 al '+N+'.':'Type a number from 1 to '+N+'.';return}
+ if(!n||!$(String(n))){$('aviso').textContent=es?'Escriba un número de capítulo del 1 al '+MAX+'.':'Type a chapter number from 1 to '+MAX+'.';return}
  $('aviso').textContent='';location.hash=String(n);
 });
 </script>

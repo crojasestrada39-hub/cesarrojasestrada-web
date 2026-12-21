@@ -15,3 +15,5 @@ html{scroll-padding-top:76px}
 .song .cta{margin-top:10px;gap:8px}.song .btn{min-height:40px;font-size:14.5px}
 span.btn[aria-disabled=true]{opacity:.55;cursor:default}
 @media(max-width:560px){.song{grid-template-columns:auto minmax(0,1fr)}.song img{display:none}}
+.song .num.txt{font-size:15px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);min-width:0}
+.song .cap{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--goldl);margin-bottom:2px}

@@ -11,16 +11,54 @@ window.ARTISTA = {
 };
 
 /* ============================================================
-   CANCIONES DEL LIBRO «LA MARCA DEL AMOR» (página del QR)
-   Cada línea es una canción del libro, en el MISMO ORDEN del libro.
-   El número que lleva en el libro es su posición en esta lista
-   (la primera es la canción 1, la segunda la 2, etc.) y abre en
-   cesarrojasestrada.com/musica/la-marca-del-amor/#1, #2, ...
-   Formato: "VOLUMEN-NÚMERO", por ejemplo "I-02" = Vol. I, canción 2.
-   Opcional: enlace de escucha propio de la canción:
-     ["I-02", "https://enlace-es", "https://enlace-en"]
+   CANCIONES DEL LIBRO «EL SECRETO DE LA MARCA DEL AMOR» (página del QR)
+   Cada capítulo se abre con una canción. Una línea por capítulo:
+     ["capítulo", "VOLUMEN-NÚMERO"]   (capítulo: "Prólogo", "1"... "38", "Epílogo")
+   El capítulo N abre en cesarrojasestrada.com/musica/la-marca-del-amor/#N
+   (#prologo y #epilogo para los otros dos). "III-02" = Vol. III, canción 2
+   según el catálogo. Opcional, enlace propio: ["5", "IV-06", "https://es", "https://en"]
    ============================================================ */
 window.LIBRO = [
+ ["Prólogo", "I-02"],
+ ["1", "III-02"],
+ ["2", "II-03"],
+ ["3", "I-01"],
+ ["4", "III-03"],
+ ["5", "IV-06"],
+ ["6", "IV-01"],
+ ["7", "IX-08"],
+ ["8", "II-05"],
+ ["9", "III-04"],
+ ["10", "IV-08"],
+ ["11", "II-06"],
+ ["12", "V-08"],
+ ["13", "V-10"],
+ ["14", "II-11"],
+ ["15", "II-07"],
+ ["16", "IV-03"],
+ ["17", "V-11"],
+ ["18", "IX-10"],
+ ["19", "V-05"],
+ ["20", "V-06"],
+ ["21", "III-13"],
+ ["22", "III-01"],
+ ["23", "I-11"],
+ ["24", "II-12"],
+ ["25", "I-04"],
+ ["26", "VI-08"],
+ ["27", "VI-07"],
+ ["28", "III-08"],
+ ["29", "VII-06"],
+ ["30", "IX-05"],
+ ["31", "VII-14"],
+ ["32", "III-09"],
+ ["33", "IX-09"],
+ ["34", "II-09"],
+ ["35", "VIII-15"],
+ ["36", "IX-13"],
+ ["37", "IX-06"],
+ ["38", "IX-01"],
+ ["Epílogo", "I-12"]
 ];
 
 window.VOLUMENES = [
