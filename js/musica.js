@@ -61,6 +61,16 @@ window.LIBRO = [
  ["Epílogo", "I-12"]
 ];
 
+/* ============================================================
+   EXTRAS DE LA PÁGINA DEL LIBRO
+   - amazon: pegue el enlace del libro en Amazon cuando esté publicado.
+   - mensaje_video: nombre del video del autor (ej. "mensaje.mp4") cuando lo tenga.
+   ============================================================ */
+window.LIBRO_EXTRA = {
+ amazon: null,
+ mensaje_video: null
+};
+
 window.VOLUMENES = [
 {"vol": "I", "es": "Soy lo que soy", "en": "I Am What I Am", "publicado": true, "escuchar_es": null, "escuchar_en": null, "canciones": [["Soy lo que soy", "I Am What I Am"], ["La Marca del Amor", "The Mark of Love"], ["Porque Luché por la Vida", "Because I Fought for Life"], ["Solo Fue un Sueño", "It Was Just a Dream"], ["Consejo de Amor", "Advice on Love"], ["Para Ti Mujer", "For You, Woman"], ["Para Mi Mosa Linda", "For My Beautiful Mosa"], ["Así Será, Así Debe Ser", "This Is How It'll Be"], ["El Último Romántico", "The Last Romantic"], ["Por Siempre Te Amaré", "I Will Always Love You - For You"], ["La Noche Rosa", "Pink Night"], ["Por Siempre Juntos", "Forever Together"], ["Nuestra Noche de Ensueño", "Our Night of Dreams"], ["Admirador de Siempre", "Forever Your Admirer"], ["Dimensiones del Amor", "Dimensions of Love"]]},
 {"vol": "II", "es": "Latidos del Destino", "en": "Destiny's Beat", "publicado": true, "escuchar_es": null, "escuchar_en": null, "canciones": [["El Último Que Cree en el Amor", "The Last One Who Believes in Love"], ["Olor a Canela", "Scent of Cinnamon"], ["Reto Funky (c)", "Groove of Love"], ["Te Añoro en Silencio", "I Miss You in Silence"], ["Latidos del Destino", "Heartbeats of Destiny"], ["Sígueme al Mar Azul", "Follow Me to the Blue Sea"], ["Tu Aroma de Café", "Scent of Coffee"], ["Adiós por Ti, Adiós por Mí", "Goodbye for You, Goodbye for Me"], ["Resistiré por Ti", "I Will Resist for You"], ["Princesa de Mi Vida", "Princess of My Life"], ["Rompe el Hielo", "Break the Ice"], ["Día de Flores Negras", "Day of Black Flowers"], ["Otro Horizonte", "Another Horizon"], ["Hasta el Infinito", "To Infinity"], ["Hoy Soy el Hombre Feliz", "Today I Am the Happy Man"]]},
