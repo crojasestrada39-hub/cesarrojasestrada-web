@@ -74,7 +74,7 @@
 
 <section class="sec" id="conseguir"><div class="wrap">
  <h2 data-en="Get the book">Conseguir el libro</h2>
- <p data-en="<em>The Secret of The Mark of Love</em> will be available on Amazon, in Kindle and paperback."><em>El secreto de La Marca del Amor</em> estará en Amazon, en Kindle y en tapa blanda.</p>
+ <p data-en="<em>El secreto de La Marca del Amor</em> (Spanish edition) is now on Amazon, in Kindle and paperback. The English edition is coming soon."><em>El secreto de La Marca del Amor</em> ya está a la venta en Amazon, en Kindle y en tapa blanda.</p>
  <div class="cta" id="comprar"></div>
  <h3 style="margin-top:30px" data-en="Talk to the author">Hable con el autor</h3>
  <div class="redes" id="redes"></div>
@@ -98,7 +98,9 @@ const $=i=>document.getElementById(i),N=(window.LIBRO||[]).length,MAX=(window.LI
 let primera=true;
 function extras(l){
  const X=window.LIBRO_EXTRA||{},es=l==='es',I=window.ICON||{},sv=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(I[k]||'')+'</svg>';
- $('comprar').innerHTML=X.amazon?'<a class="btn gold" href="'+X.amazon+'" target="_blank" rel="noopener">'+(es?'Ver en Amazon':'See it on Amazon')+'</a>':'<span class="btn ghost" aria-disabled="true">'+(es?'Muy pronto en Amazon':'Coming soon on Amazon')+'</span>';
+ const bt=(u,t)=>'<a class="btn gold" href="'+u+'" target="_blank" rel="noopener">'+t+'</a>';
+ const kin=X.amazon_kindle,pap=X.amazon_tapa_blanda;
+ $('comprar').innerHTML=(kin||pap)?((kin?bt(kin,es?'Ebook Kindle en Amazon':'Kindle ebook on Amazon'):'')+' '+(pap?bt(pap,es?'Tapa blanda en Amazon':'Paperback on Amazon'):'')):X.amazon?bt(X.amazon,es?'Ver en Amazon':'See it on Amazon'):'<span class="btn ghost" aria-disabled="true">'+(es?'Muy pronto en Amazon':'Coming soon on Amazon')+'</span>';
  if(X.mensaje_video)$('mensaje').innerHTML='<video src="'+X.mensaje_video+'" controls playsinline preload="metadata"></video>';
  const C=window.CONTACTO||{},wa=C.whatsapp?'<a class="wa" href="https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(es?'Hola, leí El secreto de La Marca del Amor y quisiera escribirle.':'Hello, I read The Secret of The Mark of Love and would like to write to you.')+'" target="_blank" rel="noopener">'+sv('wa')+'WhatsApp</a>':'';
  $('redes').innerHTML=wa+(window.RED||[]).filter(r=>r[1]).map(([n,u,k])=>'<a href="'+u+'" target="_blank" rel="noopener">'+sv(k)+n+'</a>').join('');

@@ -25,6 +25,8 @@ window.TIENDAS = {
 
 /* Página del libro: enlace en Amazon y video del autor cuando los tenga */
 window.LIBRO_EXTRA = {
+ amazon_kindle: "https://www.amazon.com/dp/B0HX782M5N",
+ amazon_tapa_blanda: "https://www.amazon.com/dp/B0HX7MLM1X",
  amazon: null,
  mensaje_video: null
 };
